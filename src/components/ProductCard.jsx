@@ -1,0 +1,4 @@
+export const formatYER = (amount) => `${new Intl.NumberFormat('ar-YE', { maximumFractionDigits: 0 }).format(amount)} ر.ي`
+export default function ProductCard({ product, onAdd }) {
+  return <article className="product-card"><div className="product-photo"><img src={product.image} alt={product.name} loading="lazy" />{product.label && <span className="product-label">{product.label}</span>}<span className={`stock-label ${product.stock ? '' : 'sold-out'}`}>{product.stock ? 'متوفر' : 'نفد'}</span><button className="quick-add" onClick={() => onAdd(product)} aria-label={`إضافة ${product.name} للسلة`}>＋</button></div><div className="product-details"><span className="product-category">{product.category}</span><h3>{product.name}</h3><div className="product-bottom"><b>{formatYER(product.price)}</b><button className="add-button" disabled={!product.stock} onClick={() => onAdd(product)}>أضف إلى السلة <span>＋</span></button></div></div></article>
+}
